@@ -1,0 +1,41 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Posts — DevBlog{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h1>Todos los Posts</h1>
+    <a href="{% url 'crear_post' %}" class="btn btn-primary">+ Nuevo Post</a>
+</div>
+
+{% if posts %}
+    <div class="card-grid">
+        {% for post in posts %}
+        <div class="card">
+            {% if post.categoria %}
+                <span class="tag" style="margin-bottom: 0.8rem; display: inline-block;">{{ post.categoria.nombre }}</span>
+            {% endif %}
+            <h3>
+                <a href="{% url 'detalle_post' post.pk %}" style="text-decoration: none; color: var(--text);">
+                    {{ post.titulo }}
+                </a>
+            </h3>
+            {% if post.resumen %}
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">{{ post.resumen }}</p>
+            {% else %}
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">{{ post.contenido|truncatechars:120 }}</p>
+            {% endif %}
+            <div class="meta" style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <span>✍️ {{ post.autor }}</span>
+                <span>{{ post.publicado_en|date:"d/m/Y" }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="icon">📝</div>
+        <p>No hay posts todavía. <a href="{% url 'crear_post' %}">¡Creá el primero!</a></p>
+    </div>
+{% endif %}
+{% endblock %}
